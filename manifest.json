@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Axe YAML Recorder",
+  "version": "1.0",
+  "description": "Records clicks and inputs to generate Axe DevTools YAML.",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Open Axe Recorder"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ]
+}
